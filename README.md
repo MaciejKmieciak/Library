@@ -1,5 +1,8 @@
 <meta charset="utf-8">
 # Library<br>
+
+Oracle SQL and PL/SQL database implementation for managing library inventory, deliveries, and reader records. The schema defines eleven tables covering authors, titles with BLOB descriptions, physical book copies, corridor-rack-shelf storage locations, deliveries, readers, addresses, active borrows, and historical borrow records, with BEFORE INSERT OR UPDATE triggers on every table that maintain audit metadata and block manual modification of audit columns. Application logic is encapsulated in the RENTAL package, which provides overloaded record-based and scalar search, insert, and pick functions, input validation procedures, custom error codes bound with PRAGMA EXCEPTION_INIT, savepoint-isolated multi-item deliveries, and location-level locking via DBMS_LOCK to coordinate concurrent book placement across shelves, supported by PL/SQL test blocks and reporting queries.
+
 pdb1MK1.sql - tables and triggers<br>
 pdb1MK2.sql - RENTAL package specs<br>
 pdb1MK3.sql - RENTAL package body<br>
